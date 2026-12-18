@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Create Review – HydroMax Shop</title>
+  <link rel="stylesheet" href="/review/create/style.css"/>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="nav-brand">
+      <span class="nav-icon">💧</span>
+      <span>HydroMax Shop</span>
+    </div>
+    <div class="nav-links">
+      <span class="nav-welcome">Welcome, <strong id="navUsername">User</strong></span>
+      <a href="/product/retrieve" class="nav-link">Products</a>
+      <a href="/review/retrieve/all" class="nav-link">My Reviews</a>
+      <button class="btn-logout" onclick="logout()">Logout</button>
+    </div>
+  </nav>
+
+  <!-- Page Header -->
+  <div class="page-header">
+    <div class="page-header-inner">
+      <h1 id="pageTitle">Create Review</h1>
+      <p>Share your experience with a product from one of your completed orders</p>
+    </div>
+  </div>
+
+  <!-- Main Content -->
+  <main class="main-content">
+    <div id="message" class="message hidden"></div>
+
+    <form id="createReviewForm" class="form-card" novalidate>
+      <div class="form-row">
+        <div class="form-group">
+          <label for="productId">Product Id</label>
+          <input type="text" id="productId" name="productId" inputmode="numeric"/>
+        </div>
+        <div class="form-group">
+          <label for="rating">Rating</label>
+          <input type="text" id="rating" name="rating" inputmode="numeric" placeholder="1 to 5"/>
+        </div>
+        <div class="form-group form-group-wide">
+          <label for="reviewText">Review Text</label>
+          <textarea id="reviewText" name="reviewText" rows="3"></textarea>
+        </div>
+      </div>
+      <button type="submit" id="createBtn" class="btn-primary">Create</button>
+    </form>
+  </main>
+
+  <footer class="footer">
+    <p>© 2025 HydroMax Shop · ST0525 Database Systems CA1</p>
+  </footer>
+
+  <script src="/review/create/script.js"></script>
+</body>
+</html>

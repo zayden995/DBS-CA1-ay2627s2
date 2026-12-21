@@ -16,4 +16,17 @@ const getReviews = async (memberId) => {
   return result.rows;
 };
 
-module.exports = { createReview, getReviews };
+const updateReview = async (memberId, reviewId, rating, reviewText) => {
+  const result = await query(
+    "SELECT * FROM update_review($1, $2, $3, $4)",
+    [memberId, reviewId, rating, reviewText]
+  );
+  return result.rows[0];
+};
+
+const deleteReview = async (memberId, reviewId) => {
+  const result = await query("SELECT * FROM delete_review($1, $2)", [memberId, reviewId]);
+  return result.rows[0];
+};
+
+module.exports = { createReview, getReviews, updateReview, deleteReview };
